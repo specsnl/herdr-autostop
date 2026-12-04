@@ -26,8 +26,9 @@ Run `task --list` for the full set. The ones used most:
 | `task checkall`        | Every check CI runs: `tidy:check`, `lint`, `lint:docker`, `test`, `release:check`, `md:check` |
 | `task tidy:check`      | `go mod tidy -diff` — fails if `go.mod`/`go.sum` are untidy                                   |
 | `task tidy`            | `go mod tidy`                                                                                 |
-| `task lint`            | `golangci-lint run`                                                                           |
-| `task lint:fix`        | `golangci-lint run --fix`                                                                     |
+| `task lint`            | `golangci-lint run` — the linters, and gofmt for unformatted files                            |
+| `task lint:fix`        | `golangci-lint run --fix` — also rewrites unformatted files                                   |
+| `task fmt`             | `golangci-lint fmt` — format the Go code with gofmt                                           |
 | `task lint:docker`     | `hadolint Dockerfile`                                                                         |
 | `task test`            | `go test -race ./...`                                                                         |
 | `task md:check`        | markdownlint over every Markdown file                                                         |
