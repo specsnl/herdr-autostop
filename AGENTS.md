@@ -81,9 +81,11 @@ Rulesets.
 
 ```text
 herdr-autostop/
-├── main.go          # cmd.Execute(), the single error print, os.Exit
+├── main.go          # cmd.Execute(), the single error print, os.Exit with cmd.ExitCode
+├── status/          # the public status --json contract; changing a field raises Version
 └── internal/
-    └── cmd/         # one file per Cobra command: root, version
+    ├── autostop/    # the logic, behind the Clock, Uptime and Runner interfaces
+    └── cmd/         # the Cobra tree, and the tests ported from the bash script
 ```
 
 ## Documentation
