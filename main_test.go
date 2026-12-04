@@ -4,14 +4,25 @@ import (
 	"bytes"
 	"errors"
 	"testing"
+
+	"github.com/specsnl/herdr-autostop/internal/autostop"
 )
 
 func TestReport(t *testing.T) {
-	var buf bytes.Buffer
+	for _, tc := range []struct {
+		err  error
+		want string
+	}{
+		{errors.New("boom"), "herdr-autostop: boom\n"},
+		{autostop.UsageError("usage: herdr-autostop disable"), "herdr-autostop: usage: herdr-autostop disable\n"},
+		{autostop.UsageError(""), ""},
+	} {
+		var buf bytes.Buffer
 
-	report(&buf, errors.New("boom"))
+		report(&buf, tc.err)
 
-	if got, want := buf.String(), "herdr-autostop: boom\n"; got != want {
-		t.Errorf("report wrote %q, want %q", got, want)
+		if got := buf.String(); got != tc.want {
+			t.Errorf("report(%q) wrote %q, want %q", tc.err, got, tc.want)
+		}
 	}
 }
