@@ -1,0 +1,32 @@
+version: 2
+
+builds:
+  - id: herdr-autostop
+    main: .
+    binary: herdr-autostop
+    flags:
+      - -trimpath
+      - -tags=netgo
+    ldflags:
+      - -s -w
+      - -X github.com/specsnl/herdr-autostop/internal/cmd.Version={{ .Version }}
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [amd64, arm64]
+
+archives:
+  - formats: [tar.gz]
+    # No version in the name: a download URL is built from the version and the
+    # architecture alone, and the version is already in the URL's path.
+    name_template: "herdr-autostop_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  github:
+    owner: specsnl
+    name: herdr-autostop
+  draft: false
+  prerelease: auto
